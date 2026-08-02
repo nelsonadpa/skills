@@ -23,7 +23,8 @@ en Vercel en una sola sesión.
 
 ```
 0. Datos verdaderos → 1. Escena IA (desktop+móvil) → 2. Animación →
-3. Hero solo → 4. Resto del sitio → 5. QA multi-resolución → 6. Deploy
+3. Hero solo → 4. Resto del sitio → 5. QA multi-resolución → 6. Deploy →
+7. Dominio propio
 ```
 
 La lección madre: **el texto del sitio nunca va dentro de la imagen**. La IA
@@ -146,6 +147,43 @@ Con agent-browser, capturar y REVISAR VISUALMENTE en: 1440×900, 1366×768,
 pide). Smoke-check con curl: home 200, video 200 con bytes completos, logo 200.
 Captura visual del sitio LIVE antes de reportar. El redeploy con el mismo nombre
 conserva la URL — los assets se mejoran después sin tocar código.
+
+## Paso 7 — Dominio propio (lecciones pagadas con superwhite.dentist)
+
+1. **Inventario ANTES de planear**: pedir/listar los registros DNS reales del
+   dominio antes de escribir el plan. La realidad casi nunca coincide con lo
+   asumido: puede haber DOS registros A en el ápice, un TXT de DMARC, un CNAME
+   www→ápice, o un forwarding activo. El plan se escribe sobre el inventario,
+   no sobre supuestos.
+2. **Vercel — dos movimientos, no uno**: `vercel domains add <dominio>` (y
+   `www.<dominio>`) agrega el dominio al proyecto, pero NO lo amarra al
+   deployment: queda un 404 de Vercel hasta el siguiente
+   `vercel deploy --prod`. La señal de éxito es la línea `Aliased: https://<dominio>`.
+3. **Registros destino estándar Vercel**: `A @ → 76.76.21.21` (UNO solo) y
+   `CNAME www → cname.vercel-dns.com`, TTL 600. Confirmar contra lo que pida el
+   dashboard si difiere.
+4. **GoDaddy — el forwarding bloquea los A**: si el dominio tiene "Domain
+   Forwarding" activo, los registros A del ápice aparecen bloqueados ("applied
+   by a product or service") y son DOS IPs del servicio de forwarding
+   (15.197.x.x / 3.33.x.x). Hay que ELIMINAR el forwarding primero; al quitarlo
+   los A se vuelven editables. Antes de matar un redirect, ver a dónde apunta y
+   asegurarse de que el sitio nuevo enlace ese destino (ej. el linktree pasa al
+   footer) — así no se pierde nada.
+5. **La trampa del 404 fantasma en la verificación**: tras el cambio, la raíz
+   puede seguir devolviendo un 404 plano ("HTTP Status: 404 (not found)") que
+   NO es de Vercel — es el viejo servidor de forwarding servido desde caché DNS
+   (el TTL viejo, típicamente 1h, sigue vivo en resolvers). Diagnóstico en dos
+   comandos: `curl -sv https://<dominio> -o /dev/null 2>&1 | grep Trying`
+   (muestra qué IP se está usando de verdad) y
+   `curl --resolve <dominio>:443:76.76.21.21 https://<dominio>` (fuerza la IP
+   nueva). Si forzado responde 200, TODO está bien: es solo propagación —
+   esperar el TTL viejo, no "arreglar" nada.
+6. **Registrar sin CLI/API**: si el acceso por CLI está bloqueado (2FA por SMS
+   en otro país, permisos de solo-lectura), escribir el plan exacto en un
+   archivo (respaldo → cambios → verificación) para que un humano o un agente
+   con navegador lo ejecute en el panel web; exigirle el respaldo pegado como
+   tabla ANTES de tocar y el "sí" explícito del dueño para cada reemplazo.
+   No tocar jamás: NS, SOA, DMARC/TXT, MX ni registros de servicios vivos.
 
 ## Recetas rápidas (problemas ya resueltos)
 
