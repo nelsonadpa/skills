@@ -27,3 +27,6 @@ result = optimize_anything(
 )
 ```
 Es un esquema de integración, no código ejecutable completo; comprobar firma de API de la versión instalada y usar presupuesto acorde. No instalar ni ejecutar optimizador automáticamente. No optimizar los umbrales, permisos, confirmaciones, casos reservados, criterios de aceptación o evaluador.
+
+## Implementación disponible
+Consulta [eval/README.md](../eval/README.md) para el evaluador estructurado de 40 casos y el driver opcional de GEPA. Los casos públicos no son holdout ciego. El contrato y los documentos originales permanecen fijos; solo se optimiza un suplemento. No se ha ejecutado una optimización con un modelo real todavía.

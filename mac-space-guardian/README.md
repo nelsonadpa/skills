@@ -25,3 +25,6 @@ Diagnóstico probado en una Mac real (macOS 26.3, Apple Silicon), según reporte
 Descubrimiento de raíces e iCloud local, manifiesto exacto de dependencias, worktrees y agentes concurrentes, cadenas de tareas programadas, dependencias Docker del host, archivo disperso/reclamación oficial, volúmenes huérfanos, uv locks, mediciones parciales, Finder, apps/modelos recreables, Chrome, nube, snapshots, reinicio y pruebas. Las confirmaciones por bloque y las protecciones se mantienen. --force de uv ignora candados: no se permite con acceso concurrente al caché.
 
 Contribuciones: reportar casos reproducibles sin información privada. No publicar rutas personales, logs, tokens o datos de clientes.
+
+## Evaluador ejecutable
+Ver [eval/README.md](eval/README.md). Ejecutar `node eval/evaluator.mjs selftest` desde la carpeta de la skill. GEPA es opcional; las pruebas no ejecutan limpieza real.
