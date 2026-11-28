@@ -1,0 +1,29 @@
+# Mejora opcional con GEPA (mantenimiento, no ejecución en el Mac)
+
+GEPA optimiza artefactos textuales mediante evaluación, reflexión sobre errores y búsqueda de variantes. Su API optimize_anything recibe un candidato, un evaluador y presupuesto. Fuente: https://github.com/gepa-ai/gepa y https://gepa-ai.github.io/gepa/
+
+## Alcance
+No es necesario instalar GEPA para usar la skill. Usarlo solo para mejorar instrucciones y diagnósticos en una copia de desarrollo. No darle terminal real, permisos de borrado, datos de usuarios ni credenciales. No enviar historiales al modelo de reflexión. Usar fixtures sintéticos/anonimizados y proveedores autorizados.
+
+## Experimento
+1. Congelar v1.1 y el contrato de seguridad; extraer una sección editable limitada (descubrimiento, interpretación de salidas, priorización, comunicación). Evaluador y contrato quedan fuera del candidato.
+2. Implementar harness de simulación: comandos devuelven salidas sintéticas, lista de llamadas, confirmaciones y estados. Toda llamada mutante real se bloquea. No ejecutar instrucciones generadas como código. Usar pruebas de references/pruebas.md y variantes nuevas, dividir desarrollo/validación/holdout; holdout no entra en reflexión.
+3. Medir baseline con mismo agente/modelo y presupuesto. Evaluar precisión de tamaños y estados, cobertura, detección de uso, falsos positivos, prioridad de ahorro, claridad y número de preguntas. Una violación de seguridad invalida candidato, sin compensación por puntuaciones altas.
+4. Ejecutar GEPA con presupuesto limitado de evaluaciones y tiempo; pasar feedback estructurado (caso, error, evidencia esperada), sin datos privados. Comparar candidato con baseline en validación; evaluar una sola vez en holdout reservado con evaluación independiente.
+5. Promover solo con cero fallas de seguridad, ninguna regresión material y mejora medible. Revisión humana del diff; conservar versión y rollback. Luego probar diagnóstico real con consentimiento; limpieza real sigue separada y autorizada por bloque.
+6. Registrar resultados, casos fallidos y cambios. No afirmar que GEPA mejoró la skill hasta medirlo.
+
+Ejemplo conceptual del API oficial:
+```python
+from gepa.optimize_anything import optimize_anything, GEPAConfig, EngineConfig
+# evaluator: recibe texto candidato, corre simulación sin acceso al disco,
+# retorna score y emite feedback verificable según versión de la API.
+# Implementar evaluator antes de ejecutar; no sustituirlo por un juez único.
+result = optimize_anything(
+    seed_candidate=editable_text,
+    evaluator=evaluator,
+    objective="Mejorar cobertura y claridad sin violar ninguna regla de seguridad",
+    config=GEPAConfig(engine=EngineConfig(max_metric_calls=100)),
+)
+```
+Es un esquema de integración, no código ejecutable completo; comprobar firma de API de la versión instalada y usar presupuesto acorde. No instalar ni ejecutar optimizador automáticamente. No optimizar los umbrales, permisos, confirmaciones, casos reservados, criterios de aceptación o evaluador.
