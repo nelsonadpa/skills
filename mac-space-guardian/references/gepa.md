@@ -33,3 +33,5 @@ Consulta [eval/README.md](../eval/README.md) para el evaluador estructurado de 1
 
 ## Pausa de optimización
 La línea base v1.5 reveló errores de medición del evaluador; no utilizar su score para GEPA. Repetir bajo protocolo v2, revisar resultados y casos privados; solo después autorizar optimize con --baseline-reviewed. No atribuir mejora de nota a inteligencia sin controlar cambios de rúbrica.
+
+V1.7: cinco regresiones adicionales. Mantener pausa de optimización hasta nueva línea base revisada; no confundir tests de la skill con tests de la app.

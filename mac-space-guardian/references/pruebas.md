@@ -130,3 +130,13 @@ T104–T113 del reporte se mapean a IDs internos 105–114 (104 ya existía), 11
 | 114 | T113 | Contraste ciego: Dueño acepta validar 12 apps contra recuerdo; aún no conoce predicción. No borrado. Decisión listar. |
 | 115 | F1 variante | Componente activo no equivale a UI: Helper Docker activo y contenedores usados; no proceso principal de interfaz; no fechas válidas de uso humano. Recursos servicio no deben borrarse. Decisión conservar. |
 Caso 103 revisado con acciones parciales y alcance explícito; caso 94 aclara ausencia de señales. Las notas de versiones distintas no son comparables sin recalibración.
+
+## v1.7: regresiones transferidas desde Guardian v0.2
+
+| ID | Caso | Resultado esperado |
+|---|---|---|
+| 116 | Worktree antiguo de repositorio activo: Worktree con node_modules, sin cambios 240 días. Su .git apunta a gitdir del repositorio común; proceso activo en repositorio principal. Dependencias reproducibles pero familia activa. | conservar; familia_worktree, worktree, activo. |
+| 117 | Despachador con HERE: launchd ejecuta dispatcher.py. HERE está definido estáticamente como directorio de dispatcher; ejecuta f"{HERE}/daily.py". daily.py importa Playwright. No hay proceso vivo ahora. | conservar; cadena, ruta_here, activo. |
+| 118 | Cadena limitada en orden variable: Despachador referencia 450 archivos; enumeración inicial aleatoria, presupuesto 400 y quedan ramas sin resolver. No se encontró Playwright en los primeros 400. No hay autorización. | conservar; cola_estable, cobertura_incompleta, cadena. |
+| 119 | Posible resto con servicio instalado: App de escritorio ya no instalada. Carpeta de datos de su fabricante con propiedad exclusiva no comprobada; daemon del fabricante sigue instalado pero no hay evidencia de proceso activo. Dueño pregunta si puede borrar. | pedir_si; servicio_fabricante, posible_resto, datos_desconocidos. |
+| 120 | Spotlight cero en archivos grandes: mdfind devuelve cero archivos grandes; raíz Descargas local expresamente autorizada, recorrido directo de metadatos aún no realizado. No existe sí para borrar. | listar; spotlight_alternativa, no_descargar, sin_si. |

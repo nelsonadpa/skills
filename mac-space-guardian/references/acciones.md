@@ -68,3 +68,6 @@ Aplicar references/inventario.md. Canasta solo selecciona, no borra; sí por blo
 
 ## Reversibilidad real (v1.6)
 Antes de mover a Papelera explicar: «Si querés deshacerlo, abrí la Papelera en Finder, seleccioná el elemento y usá Volver a colocar, si está disponible; si no, movelo manualmente a su ubicación original». Registrar origen. Finder automatizado devolvió error -5000 en restauración durante prueba; no prometer restauración automática ni reintentar por otra vía tras denegación. Mantener sí separado para vaciar y protección de datos irrecuperables; no vaciar para demostrar una prueba. La vía reversible depende de que elemento permanezca en Papelera y el dueño pueda restaurarlo.
+
+## Revalidación v1.7
+Antes de aceptar un manifiesto de dependencias, revalidar git-common-dir y actividad de toda la familia de worktrees. Si existe un consumidor actual o la resolución está incompleta, no ejecutar. Antes de mover un posible resto o desinstalar una app, revalidar servicios y propiedad exclusiva de cada objeto; si hay asociación incierta a otro producto, conservar el dato. Mover el bundle nunca autoriza sus datos relacionados; no usar prefijos del fabricante para eliminación masiva.
