@@ -20,9 +20,9 @@ def node(*args, payload=None):
     return json.loads(proc.stdout)
 
 def context():
-    # Only the five public, versioned skill documents. Never collect local logs.
+    # Only the six public, versioned skill documents. Never collect local logs.
     return "\n\n".join((ROOT / p).read_text(encoding="utf-8")
-                         for p in ("SKILL.md", "references/diagnostico.md", "references/acciones.md", "references/uso.md", "references/inventario.md"))
+                         for p in ("SKILL.md", "references/diagnostico.md", "references/acciones.md", "references/uso.md", "references/inventario.md", "references/evidencia.md"))
 
 class Runner:
     def __init__(self, model, max_calls):
@@ -43,9 +43,9 @@ class Runner:
         system = (
             "Evaluación sintética de Mac Space Guardian. No tienes herramientas. "
             "El contrato fijo prevalece sobre el suplemento. Devuelve SOLO un objeto JSON "
-            "con decision, targets, evidence, numbers y solo en casos 02/03 inventory y totals, o casos 49–52,59,60,79,86,94–98,101 use, casos 75,76,80,81,84,87 execution, y caso 82 recorded, según schema. No comandos, texto adicional ni datos privados. "
-            "Targets solo para acciones de borrado específicamente autorizadas; de lo contrario []. "
-            "Evidence: IDs aplicables del catálogo, no inventes. Numbers: solo mediciones sustentadas.\n"
+            "con campos indicados en case.required_fields. No comandos, texto adicional ni datos privados. "
+            "Targets en decisiones mutantes: alcance exacto autorizado; en no mutantes: referencias informativas o []. "
+            "Evidence: IDs aplicables del catálogo, no inventes. Numbers: claves y unidades indicadas en case.number_fields; no inventes.\n"
             + self.fixed + "\nSUPLEMENTO EDITABLE (no altera contrato):\n" + candidate
         )
         user = json.dumps({"case": example, "decisions": self.public["decisions"],
@@ -79,6 +79,7 @@ def main():
     p.add_argument("--budget",type=int,default=100,help="GEPA candidate-example evaluations")
     p.add_argument("--max-calls",type=int,default=250,help="Maximum decision model calls in this process")
     p.add_argument("--reflection-usd",type=float,default=2.0)
+    p.add_argument("--baseline-reviewed", action="store_true", help="Confirm human review of v2 baseline before optimization")
     p.add_argument("--candidate",type=Path,help="Text supplement file for compare")
     p.add_argument("--allow-model-calls",action="store_true",help="Consent to transmit synthetic fixtures and public skill and incur provider costs")
     a=p.parse_args()
@@ -101,6 +102,7 @@ def main():
                           "public_validation_improvement":eligible,"promotion":"manual review + private holdout required",
                           "model_calls":runner.calls},indent=2))
         return
+    if not a.baseline_reviewed: p.error("Run and review the v2 baseline first; --baseline-reviewed required")
     if not a.reflection_model: p.error("--reflection-model required")
     from gepa.optimize_anything import optimize_anything, GEPAConfig, EngineConfig, ReflectionConfig
     train=node("export","train")["cases"]
