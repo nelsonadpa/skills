@@ -43,3 +43,9 @@ Spotlight mdls puede ser vacío incluso exit 0. No depende de él. No intentar l
 - Apple metadatos de acceso: https://developer.apple.com/documentation/foundation/urlresourcekey/contentaccessdatekey
 - Apple Tiempo en Pantalla: https://support.apple.com/en-lamr/guide/mac-help/bv0926j3cnq2/mac
 - Evidencia de campo aportada por usuario: macOS 26.3, 19 apps; Spotlight vacío; coincidencia de señales en 16/19; al menos una contradicción. No es validación universal ni prueba de aperturas humanas.
+
+## Precisión aprendida en la primera limpieza v1.3
+- Proceso: comparar ruta canónica del ejecutable observado con CFBundleExecutable/ruta de helper verificada, o bundle ID obtenido de fuente fiable. No hacer coincidencia por subcadena, ni equiparar nombres similares (Steam y MSTeams son distintos). Si no se puede resolver identidad, DUDOSO. No abrir archivos de configuración con secretos para verificarla.
+- Restos de apps: un bundle ausente con modificación reciente (p. ej., 94 días) puede ser PWA, app web, extensión, servicio compartido o sincronización; mostrar señal y pregunta específica, conservar hasta aclarar. No aplicar umbral de antigüedad de manera mecánica.
+- Contaminación de fechas: capturar metadatos antes de inspecciones que puedan alterar atime; no ejecutar apps para verificar. Actualización, instalación, migración, restauración, indexación y actividad del sistema pueden alterar tiempos. Comparar fecha de instalación/actualización si disponible, descartar señales contaminadas y reducir confianza. No inferir apertura humana ni declarar SIN USO si hay discrepancias. La ausencia de proceso hoy no prueba ausencia de uso histórico.
+- Restos de terceros fuera del home: examinar por metadatos /Library/Audio/Plug-Ins, /Library/LaunchAgents, /Library/LaunchDaemons, /Library/PrivilegedHelperTools, /Library/Application Support; clasificar solo lectura y conservar si sin evidencia. No solicitar Acceso Total al Disco.

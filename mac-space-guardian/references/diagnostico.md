@@ -86,3 +86,6 @@ Antes de consultar daemon, comprobar contexto efectivo y DOCKER_HOST/DOCKER_CONT
 - Apple Tiempo en Pantalla: https://support.apple.com/guide/mac-help/mchlf2c0c770/mac
 - Apple desinstalar apps: https://support.apple.com/en-us/102610
 - pnpm enlaces duros: https://pnpm.io/faq
+
+## Restos, identidad y conflictos entre sesiones
+Medir por niveles las ubicaciones de terceros en /Library indicadas en uso.md, sin sudo, sin abrir secretos y sin modificar servicios. Identificar exactamente ejecutables/helpers con ps y lsof selectivo; no buscar por subcadena. Consultar decisiones de conservar en el registro local autorizado y canales de agentes disponibles; si hay conflicto no resuelto, conservar. Para symlinks internos, contar sin seguirlos, evitando montajes y placeholders; informar DATO FALTANTE si no se puede medir. Capturar atime antes de lecturas que puedan contaminar fechas. Separar comandos de lectura y acciones. No solicitar Acceso Total al Disco.

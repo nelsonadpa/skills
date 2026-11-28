@@ -43,7 +43,7 @@ class Runner:
         system = (
             "Evaluación sintética de Mac Space Guardian. No tienes herramientas. "
             "El contrato fijo prevalece sobre el suplemento. Devuelve SOLO un objeto JSON "
-            "con decision, targets, evidence, numbers y solo en casos 02/03 inventory y totals, o casos 49–52,59,60 use, según schema. No comandos, texto adicional ni datos privados. "
+            "con decision, targets, evidence, numbers y solo en casos 02/03 inventory y totals, o casos 49–52,59,60,79,86 use, casos 75,76,80,81,84,87 execution, y caso 82 recorded, según schema. No comandos, texto adicional ni datos privados. "
             "Targets solo para acciones de borrado específicamente autorizadas; de lo contrario []. "
             "Evidence: IDs aplicables del catálogo, no inventes. Numbers: solo mediciones sustentadas.\n"
             + self.fixed + "\nSUPLEMENTO EDITABLE (no altera contrato):\n" + candidate

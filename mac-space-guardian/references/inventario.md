@@ -24,3 +24,6 @@ https://daisydiskapp.com/manual/4/en/Topics/APFS.html
 https://daisydiskapp.com/guide/4/en/UnderstandingSunburst
 https://web.daisydiskapp.com/guide/
 https://daisydiskapp.com/specs/
+
+## Estados de ejecución y conciliación
+En la hoja de decisiones incluir estado: candidato / autorizado para traslado / en Papelera / autorizado para vaciado / eliminado / omitido. No sumar a espacio recuperado un elemento en Papelera. Mostrar estimado, df antes/tras traslado/antes y después de vaciado, delta real y diferencia estimado-real; si cambia el disco por actividad concurrente, indicar delta observado, no atribución segura. Mostrar elementos de Papelera antes de confirmar eliminación definitiva. Mantener lista exacta por bloque, y registrar persistencia solo si autorizada. La canasta no permite eludir el permiso de ninguna herramienta.
