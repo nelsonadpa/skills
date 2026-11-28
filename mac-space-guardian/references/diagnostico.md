@@ -1,6 +1,6 @@
 # Diagnóstico (solo lectura)
 
-Comprobar disponibilidad/sintaxis de cada comando. No ejecutar todos de forma indiscriminada.
+Comprobar disponibilidad/sintaxis de cada comando. El inventario se entrega siempre, incluso con meta alcanzada. Medir por categorías y por niveles, no limitar la cobertura por alcanzar un número. Registrar cada raíz/categoría como medida, parcial, ausente comprobada o no medida con razón; no confundir ausente con cero desconocido. No ejecutar todos los comandos de forma indiscriminada.
 
 ## Mac y espacio
 ```sh
@@ -32,13 +32,13 @@ end tell
 Medir tamaño como DATO FALTANTE si no accesible. Nombres solo localmente, no mostrar datos innecesarios. No vaciar desde diagnóstico.
 
 ## Descubrir proyectos
-Preguntar raíces, revisar carpetas de trabajo conocidas y Git, incluidos worktrees. Usar rutas absolutas existentes de ejemplo, reemplazar ROOT por una raíz autorizada, no asumir ~/Developer.
+Descubrir TODAS las raíces accesibles autorizadas: comprobar existencia de ~/Projects, ~/code, ~/Developer, ~/Documents, ~/Desktop, carpetas de trabajo recientes y otras raíces indicadas por el dueño o sesiones/proyectos conocidos. Enumerar directorios de primer nivel del home sin seguir symlinks; excluir zonas protegidas y sincronizadas hasta comprobar estado. Buscar repositorios Git (también .git archivo de worktree) en cada raíz. Deduplicar por ruta canónica/identidad y no repetir subraíces cubiertas; no detenerse con la primera coincidencia. Preguntar por raíces adicionales, incluida nube. Usar rutas absolutas existentes, ROOT es una raíz autorizada.
 ```sh
 find "$ROOT" -xdev \( -name .git -o -name node_modules -o -name .next -o -name .venv \) -prune -print
 git -C "$PROJECT" worktree list --porcelain
 GIT_OPTIONAL_LOCKS=0 git -C "$PROJECT" status --porcelain=v1 --untracked-files=normal
 ```
-En carpetas sincronizadas: consultar estado local en Finder primero; limitar búsqueda a subdirectorios realmente descargados, podar directorios de nube no materializados y artefactos al encontrarlos. No recorrer placeholders, no abrir archivos remotos, no forzar descarga; si proveedor puede materializar archivos por recorrido, omitir. Para medir una dependencia local, du -x -k -s de su ruta exacta, solo si toda la ruta está confirmada local. No asumir que find -xdev -prune por sí solo evita descargas. Borrar dentro de iCloud puede sincronizar la eliminación en otros dispositivos; explicitarlo, incluso para dependencias. Verificar que sean generadas, no trabajo del usuario. Algunos find son bfs u otras implementaciones: comprobar command -v find y no depender del mensaje de error literal.
+En iCloud Drive (por ejemplo ~/Library/Mobile Documents/com~apple~CloudDocs), consultar metadatos del objeto exacto con `/bin/ls -ldOP "$ITEM"` (O mayúscula muestra flags; d no lista hijos; P no sigue enlace). Si aparece `dataless` en la columna de flags, tratarlo como no materializado: no entrar, leer ni medir recursivamente. La ausencia de `dataless` en el padre no demuestra que todos los hijos estén locales. Comprobar nivel por nivel antes de entrar y podar cada placeholder; evitar find/du recursivo a ciegas en árbol de nube. Apple documenta también URLResourceKey.ubiquitousItemDownloadingStatusKey para estados notDownloaded/downloaded/current; si flags o proveedor son ambiguos, marcar DATO FALTANTE y no recorrer. No instalar herramientas ni activar descarga. Limitar búsqueda a subdirectorios realmente descargados, podar directorios de nube no materializados y artefactos al encontrarlos. No recorrer placeholders, no abrir archivos remotos, no forzar descarga; si proveedor puede materializar archivos por recorrido, omitir. Para medir una dependencia local, du -x -k -s de su ruta exacta, solo si toda la ruta está confirmada local. No asumir que find -xdev -prune por sí solo evita descargas. Borrar dentro de iCloud puede sincronizar la eliminación en otros dispositivos; explicitarlo, incluso para dependencias. Verificar que sean generadas, no trabajo del usuario. Algunos find son bfs u otras implementaciones: comprobar command -v find y no depender del mensaje de error literal.
 
 ## Procesos, sesiones y tareas
 ```sh
@@ -48,15 +48,16 @@ lsof -nP -p "$PID"
 launchctl list
 crontab -l
 ```
-Inspeccionar únicamente procesos relevantes y archivos de configuración autorizados. No volcar argumentos con tokens/env/logs completos. Relacionar PID -> cwd/archivos -> proyecto -> puertos. lsof +D puede ser lento y parcial, limitar a candidatos. Resolver Program/ProgramArguments de plists autorizados, scripts/wrappers transitivos y referencias de herramientas; no ejecutar los scripts. Si no se conoce la cadena, conservar.
+Inspeccionar únicamente procesos relevantes y archivos de configuración autorizados. No volcar argumentos con tokens/env/logs completos. Relacionar PID -> cwd/archivos -> proyecto -> puertos. lsof +D puede ser lento y parcial, limitar a candidatos. Resolver Program/ProgramArguments de plists autorizados, scripts/wrappers transitivos y referencias de herramientas. Detectar el patrón despachador que lanza otros scripts por nombre o tabla: inspeccionar configuración y tablas locales autorizadas, resolver rutas y nombres hasta script final e imports. No ejecutar scripts ni resolver dinámicamente por ejecución. Mantener visitados para ciclos; si no se conoce toda la cadena o se alcanza límite sin resolver, conservar.
 
 ## Cachés, modelos, navegador, apps
 - uv cache dir; npm config get cache; brew --cache; brew cleanup -n. Sin salida de brew cleanup -n con éxito significa no hay candidatos reportados.
 - Medir rutas existentes: ~/.cache/uv, ~/.npm, ~/Library/Caches/Homebrew, ~/Library/Caches/ms-playwright, ~/.cache/puppeteer, ~/Library/Caches/Cypress y sus variantes configuradas. Comprobar entorno local sin revelar valores sensibles.
 - Ollama: ollama list si binario y servidor están disponibles; medir almacenamiento local autorizado (ruta por defecto ~/.ollama/models, puede cambiar). Distinguir host y contenedor. Hugging Face: medir ~/.cache/huggingface o ruta configurada. Modelo interno de navegador/VM: identificar por aplicación y documentación, no inferir recreabilidad.
-- Chrome: medir selectivamente Cache, Code Cache y Service Worker/CacheStorage en perfiles locales, no sus datos privados. CacheStorage no es equivalente a caché HTTP.
-- Apps: du -x -k -s de bundles concretos /Applications, ~/Applications; mdls -name kMDItemLastUsedDate -raw "$APP"; salida vacía, (null) o error = DATO FALTANTE. ls -ld "$APP" para propietario. Apps Apple/sistema: conservar. Actualizadores descargados: medir y verificar si hay actualización en curso.
-- Medir temporal/swap únicamente si es accesible y necesario, sin limpiar manualmente. Reiniciar puede liberar recursos temporales, no garantiza una cifra.
+- Chrome: medir selectivamente Cache, Code Cache, Service Worker/CacheStorage, File System e IndexedDB en cada perfil local autorizado (~/Library/Application Support/Google/Chrome y perfiles configurados). Solo tamaños de directorios, sin leer bases, URLs ni contenido privado. Estos tres almacenes de datos no equivalen a caché HTTP: grupo C o D, nunca candidato automático.
+- Apps: du -x -k -s de bundles concretos /Applications, ~/Applications; mdls -name kMDItemLastUsedDate -raw "$APP"; salida vacía, (null) o error = DATO FALTANTE para Spotlight. Como segunda fuente independiente, ofrecer al dueño revisar Ajustes del Sistema > Tiempo en Pantalla > Actividad de apps y sitios web, si ya está activo; elegir este Mac y periodo disponible. No habilitarlo, automatizar interfaz sin permiso ni acceder a bases privadas. No hay garantía de fecha histórica exacta; ausencia de uso en un periodo no demuestra desuso total. Si faltan datos, mostrar lista con tamaños y pedir al dueño identificar las que no necesita. ls -ld "$APP" para propietario. Apps integradas en macOS y /System: conservar. Apps Apple opcionales en /Applications (iMovie, Keynote, GarageBand) pueden ser desinstalables vía Finder/App Store; verificar individualmente y no borrar bibliotecas de proyectos, contenido o datos relacionados. Actualizadores descargados: medir y verificar si hay actualización en curso.
+- Inventariar además `~/.npm/_npx`, `~/Library/pnpm`, `~/.cache`, `~/.local/share`, `~/Library/Application Support` por aplicación, además de rutas configuradas. Para pnpm consultar `pnpm store path` si disponible (verificar que no inicialice/modifique nada en esa versión y contexto; si incierto, medir solo ruta conocida). No asumir que ~/.local/share o Application Support son caché. Clasificar cada subbloque, verificar versión usada, referencias y coste de recuperación; deduplicar npx/npm, pnpm/store y subcarpetas de ~/.cache con sus padres. Enlaces duros de pnpm no implican ahorro equivalente al tamaño.
+- Medir `/private/var/folders` por niveles si es accesible (sin sudo), y swap si es accesible; registrar permisos/mediciones parciales. No limpiar manualmente temporales del sistema ni atribuir toda esa cifra a un reinicio. Reiniciar puede liberar recursos temporales, no garantiza una cifra.
 
 ## Docker Desktop
 ```sh
@@ -76,3 +77,9 @@ Antes de consultar daemon, comprobar contexto efectivo y DOCKER_HOST/DOCKER_CONT
 - uv caching: https://docs.astral.sh/uv/concepts/cache/
 - iCloud: https://support.apple.com/guide/mac-help/mchl1a02d711/mac
 - Chrome: https://support.google.com/chrome/answer/2392709
+
+- Apple ls (flags, -O): https://github.com/apple-oss-distributions/file_cmds/blob/main/ls/ls.1
+- Apple estados de iCloud: https://developer.apple.com/documentation/foundation/urlresourcekey/ubiquitousitemdownloadingstatuskey
+- Apple Tiempo en Pantalla: https://support.apple.com/guide/mac-help/mchlf2c0c770/mac
+- Apple desinstalar apps: https://support.apple.com/en-us/102610
+- pnpm enlaces duros: https://pnpm.io/faq

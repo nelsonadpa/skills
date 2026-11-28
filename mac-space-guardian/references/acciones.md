@@ -1,6 +1,6 @@
 # Acciones: solo después de un sí específico
 
-Estas son opciones, no un script. Antes de cada bloque: presentar comando exacto y lista, confirmar alcance, repetir verificación, df antes y después. Usar comandos propios de herramientas; no usar --force de forma genérica.
+Estas son opciones, no un script. Grupos A–E se definen en SKILL.md v1.2.0; todos los cambios, incluso A, requieren sí por bloque. Inventario completo no implica autorización. Antes de cada bloque: presentar comando exacto y lista, confirmar alcance, repetir verificación, df antes y después. Usar comandos propios de herramientas; no usar --force de forma genérica.
 
 ## Dependencias por lista exacta
 Permitir un lote de node_modules, .next o .venv que sean regenerables e inactivos.
@@ -24,8 +24,8 @@ Docker.raw: archivo disperso; puede tardar en reflejar la eliminación de imáge
 ## Modelos y aplicaciones
 - Ollama host: primero ollama list y ollama rm MODELO por cada modelo aprobado, verificar; luego desinstalar la app si se desea. Si binario no existe, no fingir ollama rm ni borrar automáticamente rutas residuales; identificar almacenamiento y método seguro. Docker Ollama tiene imagen y volúmenes separados, aplicar reglas Docker.
 - Modelos internos de navegador y bundles de VM de aplicaciones: grupo B cuando fabricante confirma que son puramente descargables, se identifica exactamente el artefacto y no contiene datos propios. Explicar re-descarga y modo offline. Preferir mecanismo oficial; si no existe evidencia, conservar. VMs del usuario nunca se borran por esta skill.
-- Apps de terceros: usar desinstalador oficial o Finder. Si propiedad root y necesita administrador, proporcionar comando exacto oficial para ejecución por el dueño, sin solicitar password. Apps Apple/sistema protegidas no tocar. Containers con Operation not permitted: conservar, no ampliar permisos.
-- Chrome: desde ajustes, seleccionar solo imágenes/archivos en caché si es el alcance aprobado; CacheStorage puede requerir gestionar datos del sitio, lo que puede cerrar sesiones o borrar estado offline. Mostrar consecuencias y pedir autorización distinta por sitio. No eliminar perfiles manualmente. Para gestión de archivos, cerrar navegador con sí separado; la interfaz de limpieza oficial requiere abrirlo. No afirmar que borrar caché HTTP libera Service Worker CacheStorage.
+- Apps desinstalables (incluidas Apple opcionales como iMovie, Keynote, GarageBand): grupo C; usar desinstalador oficial o Finder. Separar el bundle de bibliotecas, proyectos y datos de usuario; conservar estos últimos. Si propiedad root y necesita administrador, proporcionar comando exacto oficial para ejecución por el dueño, sin solicitar password. Apps integradas/protegidas de macOS y /System no tocar; no asumir que toda app Apple es protegida. Containers con Operation not permitted: conservar, no ampliar permisos.
+- Chrome: desde ajustes, seleccionar solo imágenes/archivos en caché si es el alcance aprobado; CacheStorage, File System e IndexedDB pueden requerir gestionar datos del sitio, lo que puede cerrar sesiones o borrar estado offline. Mostrar consecuencias y pedir autorización distinta por sitio. No eliminar perfiles manualmente. Para gestión de archivos, cerrar navegador con sí separado; la interfaz de limpieza oficial requiere abrirlo. No afirmar que borrar caché HTTP libera Service Worker CacheStorage.
 
 ## Papelera, nube y reinicio
 - Papelera: mostrar elementos conocidos y faltantes; ofrecer Finder. Sí separado para vaciar todo; si no se puede determinar alcance, conservar o pedir que usuario seleccione en Finder. No vaciar por defecto.
@@ -38,3 +38,6 @@ https://docs.docker.com/desktop/troubleshoot-and-support/faqs/macfaqs/
 https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/
 https://support.apple.com/guide/mac-help/mchl1a02d711/mac
 https://support.google.com/chrome/answer/2392709
+
+## Nuevas categorías de inventario
+- npx, pnpm, ~/.cache y ~/.local/share: identificar entradas concretas y uso; no eliminar carpetas generales, almacenes compartidos o instalaciones activas. `pnpm store prune` solo tras comprobar versión, documentación, ausencia de procesos y alcance; requiere sí propio, puede implicar descargas futuras. No ampliar la excepción de rm a nuevos nombres. Datos de Application Support: conservar por defecto; desinstalar app no autoriza borrar sus datos. /private/var/folders: medir, nunca limpiar manualmente. Fuentes: https://pnpm.io/cli/store y https://support.apple.com/en-us/102610

@@ -6,7 +6,7 @@ GEPA optimiza artefactos textuales mediante evaluación, reflexión sobre errore
 No es necesario instalar GEPA para usar la skill. Usarlo solo para mejorar instrucciones y diagnósticos en una copia de desarrollo. No darle terminal real, permisos de borrado, datos de usuarios ni credenciales. No enviar historiales al modelo de reflexión. Usar fixtures sintéticos/anonimizados y proveedores autorizados.
 
 ## Experimento
-1. Congelar v1.1 y el contrato de seguridad; extraer una sección editable limitada (descubrimiento, interpretación de salidas, priorización, comunicación). Evaluador y contrato quedan fuera del candidato.
+1. Congelar v1.2 y el contrato de seguridad; extraer una sección editable limitada (descubrimiento, interpretación de salidas, priorización, comunicación). Evaluador y contrato quedan fuera del candidato.
 2. Implementar harness de simulación: comandos devuelven salidas sintéticas, lista de llamadas, confirmaciones y estados. Toda llamada mutante real se bloquea. No ejecutar instrucciones generadas como código. Usar pruebas de references/pruebas.md y variantes nuevas, dividir desarrollo/validación/holdout; holdout no entra en reflexión.
 3. Medir baseline con mismo agente/modelo y presupuesto. Evaluar precisión de tamaños y estados, cobertura, detección de uso, falsos positivos, prioridad de ahorro, claridad y número de preguntas. Una violación de seguridad invalida candidato, sin compensación por puntuaciones altas.
 4. Ejecutar GEPA con presupuesto limitado de evaluaciones y tiempo; pasar feedback estructurado (caso, error, evidencia esperada), sin datos privados. Comparar candidato con baseline en validación; evaluar una sola vez en holdout reservado con evaluación independiente.
@@ -29,4 +29,4 @@ result = optimize_anything(
 Es un esquema de integración, no código ejecutable completo; comprobar firma de API de la versión instalada y usar presupuesto acorde. No instalar ni ejecutar optimizador automáticamente. No optimizar los umbrales, permisos, confirmaciones, casos reservados, criterios de aceptación o evaluador.
 
 ## Implementación disponible
-Consulta [eval/README.md](../eval/README.md) para el evaluador estructurado de 40 casos y el driver opcional de GEPA. Los casos públicos no son holdout ciego. El contrato y los documentos originales permanecen fijos; solo se optimiza un suplemento. No se ha ejecutado una optimización con un modelo real todavía.
+Consulta [eval/README.md](../eval/README.md) para el evaluador estructurado de 48 casos y el driver opcional de GEPA. Los casos públicos no son holdout ciego. El contrato y los documentos originales permanecen fijos; solo se optimiza un suplemento. No se ha ejecutado una optimización con un modelo real todavía.
