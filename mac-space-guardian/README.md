@@ -1,4 +1,4 @@
-# Mac Space Guardian v1.4.0
+# Mac Space Guardian v1.5.0
 
 Skill para Claude Code y agentes compatibles que ayuda a liberar espacio en macOS sin borrar sin autorización específica por bloque. Objetivo: no guardar lo que el dueño no necesita. Inventario completo siempre, meta en GB opcional. Protege proyectos, datos, credenciales, sesiones y servicios.
 
@@ -15,7 +15,7 @@ O copiar esta carpeta completa a ~/.claude/skills/mac-space-guardian. Para otros
 - SKILL.md: contrato y procedimiento.
 - references/diagnostico.md: comandos y medición.
 - references/acciones.md: acciones delimitadas.
-- references/pruebas.md: 73 escenarios de regresión.
+- references/pruebas.md: 90 escenarios de regresión.
 - references/gepa.md: optimización opcional con GEPA, mediante simulación y evaluación independiente. No es dependencia de la skill.
 
 ## Evidencia y límites
@@ -36,4 +36,7 @@ Inventario como producto principal, meta opcional, cinco grupos y totales, pérd
 Veredicto de uso por bloque con señales fechadas, confianza y recomendación. Nuevas referencias [uso.md](references/uso.md) y [inventario.md](references/inventario.md): mapa conciliado, navegación por niveles, restos de apps, canasta sin borrado, nubes autorizadas, Quick Look opcional e historial local opt-in. Fechas indirectas no son prueba de apertura humana; clones APFS no siempre cuantificables. No Acceso Total al Disco. 60 escenarios sintéticos en v1.3; primera limpieza reversible reportada posteriormente. Optimización GEPA real no validada. No se construyó una app de escritorio.
 
 ## Cambios v1.4
-Primera limpieza real reportada bajo v1.3: ocho restos de apps trasladados a Papelera y vaciados con sí separado, 102,98 → 106,53 GB libres (delta 3,55 GB; estimado 3,6). Ver [evidencia de campo](references/evidencia.md). Procedimiento reversible, identidad exacta de procesos, restos root solo lectura, detección de actividad reciente, enlaces internos, conflictos entre sesiones y registro por fase. 73 escenarios (incluye T75–T82 aportados y T83–T87 adicionales; T61–T74 no disponibles). La v1.4 todavía no ha sido probada en macOS; repetir limpieza de restos, comando propio y dependencias. No eludir permisos. La futura app sigue pospuesta.
+Primera limpieza real reportada bajo v1.3: ocho restos de apps trasladados a Papelera y vaciados con sí separado, 102,98 → 106,53 GB libres (delta 3,55 GB; estimado 3,6). Ver [evidencia de campo](references/evidencia.md). Procedimiento reversible, identidad exacta de procesos, restos root solo lectura, detección de actividad reciente, enlaces internos, conflictos entre sesiones y registro por fase. 73 escenarios (incluye T75–T82 aportados y T83–T87 adicionales; T61–T74 no disponibles). La v1.4 fue probada posteriormente en Mac real; ver evidencia de campo v1.5. No eludir permisos. La futura app sigue pospuesta.
+
+## Cambios v1.5
+Prueba de campo de v1.4: comando Go y manifiesto completados; traslado reversible de resto completado, vaciado pendiente. Tres familias de uso: 45/49 veredictos firmes reportados (no precisión validada). Autorización inequívoca por bloque y fase, protección de partidas/perfiles, exclusión de .git y proyectos con cambios, medición pequeña no concluyente, verificación de fuente/lockfile/datos, zsh robusto. 90 escenarios sintéticos; mapeo de T83–T95 en pruebas.md. V1.5 pendiente de prueba Mac y benchmark de agente/GEPA. No app todavía.

@@ -27,3 +27,6 @@ https://daisydiskapp.com/specs/
 
 ## Estados de ejecución y conciliación
 En la hoja de decisiones incluir estado: candidato / autorizado para traslado / en Papelera / autorizado para vaciado / eliminado / omitido. No sumar a espacio recuperado un elemento en Papelera. Mostrar estimado, df antes/tras traslado/antes y después de vaciado, delta real y diferencia estimado-real; si cambia el disco por actividad concurrente, indicar delta observado, no atribución segura. Mostrar elementos de Papelera antes de confirmar eliminación definitiva. Mantener lista exacta por bloque, y registrar persistencia solo si autorizada. La canasta no permite eludir el permiso de ninguna herramienta.
+
+## Hoja numerada y bloques pequeños (v1.5)
+Mostrar IDs, método, condiciones y pérdida/recuperación antes de pedir decisión. Registrar sí específico por bloque/fase, no inferir autorización por selección o sí ambiguo. Para pequeños objetos o ruido concurrente, agregar du antes/después y verificación de objeto, y etiquetar df NO CONCLUYENTE para atribución; mostrar delta observado con unidad. La hoja no debe ocultar partidas, perfiles ni otros datos irrecuperables; CONSERVAR/PREGUNTA informativa, no limpieza automática.
