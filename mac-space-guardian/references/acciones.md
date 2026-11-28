@@ -41,3 +41,6 @@ https://support.google.com/chrome/answer/2392709
 
 ## Nuevas categorías de inventario
 - npx, pnpm, ~/.cache y ~/.local/share: identificar entradas concretas y uso; no eliminar carpetas generales, almacenes compartidos o instalaciones activas. `pnpm store prune` solo tras comprobar versión, documentación, ausencia de procesos y alcance; requiere sí propio, puede implicar descargas futuras. No ampliar la excepción de rm a nuevos nombres. Datos de Application Support: conservar por defecto; desinstalar app no autoriza borrar sus datos. /private/var/folders: medir, nunca limpiar manualmente. Fuentes: https://pnpm.io/cli/store y https://support.apple.com/en-us/102610
+
+## Selección, vista previa y decisiones recordadas
+Aplicar references/inventario.md. Canasta solo selecciona, no borra; sí por bloque nombrado, revalidación y df. Historial local opt-in conserva decisiones de conservación, nunca permisos de borrado. Vista previa de archivo personal local a cargo del dueño, con permiso, sin descargar. SIN USO es recomendación condicionada, nunca autorización. Restos de aplicaciones se clasifican con references/uso.md; no borrar datos de usuario ni contenedores completos por nombre o antigüedad.

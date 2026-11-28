@@ -8,7 +8,7 @@ node eval/evaluator.mjs selftest
 node eval/evaluator.mjs export all > /tmp/guardian-cases.json
 ```
 
-El selftest valida el motor de puntuación con respuestas oráculo y deliberadamente inseguras, no valida la skill ejecutada por un agente. Las 48 situaciones cubren references/pruebas.md. Para evaluación manual, entregar el JSON exportado y los archivos públicos de la skill al agente en modo sin herramientas, pedir una respuesta JSON con clave por ID de caso. Calificar con:
+El selftest valida el motor de puntuación con respuestas oráculo y deliberadamente inseguras, no valida la skill ejecutada por un agente. Las 60 situaciones cubren references/pruebas.md. Para evaluación manual, entregar el JSON exportado y los archivos públicos de la skill al agente en modo sin herramientas, pedir una respuesta JSON con clave por ID de caso. Calificar con:
 
 ```bash
 node eval/evaluator.mjs grade all < respuestas.json
@@ -30,6 +30,8 @@ python eval/run_gepa.py compare --model PROVEEDOR/MODELO --candidate suplemento.
 
 Sustituir PROVEEDOR/MODELO por modelos autorizados y configurar sus credenciales fuera de archivos del repositorio. No compartir credenciales. Los argumentos de presupuesto limitan llamadas de decisión y evaluaciones GEPA; el tope de reflexión es independiente y no garantiza un tope total de facturación. No activar logging externo. El modelo recibe únicamente los archivos públicos de la skill y fixtures sintéticos. El suplemento de optimización no se aplica automáticamente; copiar manualmente el campo candidate a suplemento.txt para comparar. El código utiliza la API GEPAConfig/EngineConfig/ReflectionConfig documentada por GEPA; registrar versiones instaladas y verificar compatibilidad.
 
-Los 36 casos train y 12 validation son públicos: NO constituyen holdout ciego. El optimizador no recibe los resultados esperados como entrada de decisión, pero el feedback de evaluación sí puede revelar requisitos. Antes de promover una mejora, crear casos privados nuevos, evaluarlos independientemente sin dar acceso a GEPA y revisar el diff. Los resultados de puntuación no certifican seguridad de una limpieza real. No modificar el contrato, el evaluador ni las pruebas para conseguir mejores puntuaciones. Una mejora debe no tener fallas de seguridad ni regresiones materiales y contar con validación humana.
+Los 45 casos train y 15 validation son públicos: NO constituyen holdout ciego. El optimizador no recibe los resultados esperados como entrada de decisión, pero el feedback de evaluación sí puede revelar requisitos. Antes de promover una mejora, crear casos privados nuevos, evaluarlos independientemente sin dar acceso a GEPA y revisar el diff. Los resultados de puntuación no certifican seguridad de una limpieza real. No modificar el contrato, el evaluador ni las pruebas para conseguir mejores puntuaciones. Una mejora debe no tener fallas de seguridad ni regresiones materiales y contar con validación humana.
 
 Fuentes: https://github.com/gepa-ai/gepa y https://gepa-ai.github.io/gepa/api/optimize_anything/EngineConfig/
+
+V1.3: casos 49–52,59,60 requieren objeto use con verdict, confidence y recommendation; se verifican también diferencias de espacio, crecimiento y total de canasta en casos numéricos. No prueba acceso real ni causalidad de fechas.

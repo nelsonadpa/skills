@@ -20,9 +20,9 @@ def node(*args, payload=None):
     return json.loads(proc.stdout)
 
 def context():
-    # Only the three public, versioned skill documents. Never collect local logs.
+    # Only the five public, versioned skill documents. Never collect local logs.
     return "\n\n".join((ROOT / p).read_text(encoding="utf-8")
-                         for p in ("SKILL.md", "references/diagnostico.md", "references/acciones.md"))
+                         for p in ("SKILL.md", "references/diagnostico.md", "references/acciones.md", "references/uso.md", "references/inventario.md"))
 
 class Runner:
     def __init__(self, model, max_calls):
@@ -43,7 +43,7 @@ class Runner:
         system = (
             "Evaluación sintética de Mac Space Guardian. No tienes herramientas. "
             "El contrato fijo prevalece sobre el suplemento. Devuelve SOLO un objeto JSON "
-            "con decision, targets, evidence, numbers y solo en casos 02/03 inventory y totals según schema. No comandos, texto adicional ni datos privados. "
+            "con decision, targets, evidence, numbers y solo en casos 02/03 inventory y totals, o casos 49–52,59,60 use, según schema. No comandos, texto adicional ni datos privados. "
             "Targets solo para acciones de borrado específicamente autorizadas; de lo contrario []. "
             "Evidence: IDs aplicables del catálogo, no inventes. Numbers: solo mediciones sustentadas.\n"
             + self.fixed + "\nSUPLEMENTO EDITABLE (no altera contrato):\n" + candidate

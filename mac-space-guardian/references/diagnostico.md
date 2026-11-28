@@ -50,6 +50,9 @@ crontab -l
 ```
 Inspeccionar únicamente procesos relevantes y archivos de configuración autorizados. No volcar argumentos con tokens/env/logs completos. Relacionar PID -> cwd/archivos -> proyecto -> puertos. lsof +D puede ser lento y parcial, limitar a candidatos. Resolver Program/ProgramArguments de plists autorizados, scripts/wrappers transitivos y referencias de herramientas. Detectar el patrón despachador que lanza otros scripts por nombre o tabla: inspeccionar configuración y tablas locales autorizadas, resolver rutas y nombres hasta script final e imports. No ejecutar scripts ni resolver dinámicamente por ejecución. Mantener visitados para ciclos; si no se conoce toda la cadena o se alcanza límite sin resolver, conservar.
 
+## Veredicto de uso y conciliación
+Antes de clasificar, aplicar los comandos y reglas de [uso.md](uso.md) y el mapa de [inventario.md](inventario.md). No consultar bases privadas ni solicitar Acceso Total al Disco. Medir todas las apps y restos comprobados; no limitarse a Spotlight. No confundir atime con apertura humana.
+
 ## Cachés, modelos, navegador, apps
 - uv cache dir; npm config get cache; brew --cache; brew cleanup -n. Sin salida de brew cleanup -n con éxito significa no hay candidatos reportados.
 - Medir rutas existentes: ~/.cache/uv, ~/.npm, ~/Library/Caches/Homebrew, ~/Library/Caches/ms-playwright, ~/.cache/puppeteer, ~/Library/Caches/Cypress y sus variantes configuradas. Comprobar entorno local sin revelar valores sensibles.

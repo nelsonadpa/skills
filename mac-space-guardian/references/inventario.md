@@ -1,0 +1,26 @@
+# Mapa, hoja de decisiones, canasta e historial
+
+Inspirado en el mapa, desglose, Collector y espacio oculto de DaisyDisk; añadir significado, señales de uso, recomendación y coste de recuperación. No copiar interfaz ni prometer sus capacidades técnicas.
+
+## Mapa primero
+1. Medir df -k /System/Volumes/Data y mostrar capacidad, usado y libre con unidad consistente; identificar volumen/montaje, fecha y alcance. En APFS, capacidad compartida no equivale a espacio de un único volumen ni siempre usado+libre=capacidad física. No mezclar volúmenes. diskutil apfs list y diskutil info de solo lectura, si disponibles, ayudan a identificar contenedores/volúmenes; no modificar nada.
+2. Usar una partición del árbol sin padres e hijos simultáneos; contabilizar enlaces duros una sola vez con identidad dev/inode en el mismo recorrido (no sumar du independientes que los cuentan otra vez). Tamaño lógico y bloques asignados son distintos. Clones APFS comparten extents; stat/du ordinarios no permiten deduplicar siempre bloques compartidos. No afirmar exactitud física ni ahorro exacto si no hay medición fiable. No instalar herramientas ni pedir permisos adicionales. Mostrar sobreconteo posible.
+3. Si las mediciones son comparables (mismo volumen, unidad, alcance temporal, bloques asignados sin doble conteo conocido) y suma <= usado, resto = usado - suma. Mostrar como "espacio no conciliado/oculto", no como automáticamente recuperable. Causas posibles: permisos, metadatos, snapshots, swap, espacio purgable, otros volúmenes si el denominador los incluye, actividad concurrente. No repartir el resto sin evidencia.
+4. Si suma > usado, alcance incompatible o compartición no cuantificable, mostrar discrepancia y barras relativas a subtotal medido, etiquetadas; no inventar reparto del 100% del disco. Con conciliación válida, barras proporcionales por bloque de mayor a menor más el resto suman 100% del usado (ajuste de redondeo transparente). Libre se muestra aparte. Snapshots (tmutil listlocalsnapshots /, diskutil apfs listSnapshots de volumen identificado) y purgable como líneas visibles, solo lectura, tamaño DATO FALTANTE si no cuantificado, subcomponentes informativos no sumados dos veces. Nunca borrar snapshots.
+5. Nube (iCloud, Drive, Dropbox, OneDrive): mostrar panel separado por cuenta ya autorizada, cuotas total/libre/usado únicamente si la conexión existente las ofrece. Si no, DATO FALTANTE, no autenticar ni instalar conectores. Comparar metadatos de archivos locales con IDs/estado de sincronización disponibles; nombre y tamaño iguales no prueban duplicado. No descargar placeholders, leer contenido, subir ni enviar rutas privadas. No sumar cuotas remotas al disco local.
+
+## Navegación y hoja
+Primero mapa resumido con barras, totales A–E y "restos de apps" como subgrupo identificado; después abrir un nivel elegido por dueño, sin volcar todos los detalles a la vez. La hoja principal incluye todos los bloques identificados y cobertura, disponible por partes o archivo local autorizado; no limitar a 15 ni omitir por meta cumplida. Por bloque: ID estable, significado (no solo ruta), tamaño, veredicto, señales/fechas/confianza, BORRAR/CONSERVAR/PREGUNTA, pérdida, recuperación y coste, protección, acción exacta. Diferenciar tamaño medido, ahorro estimado, ahorro comprobado. Presentar preguntas concretas solo para decisiones.
+
+## Canasta
+La selección de candidatos es no destructiva. Mantener IDs/rutas exactas, tamaño y riesgos; impedir sumar padres/hijos o recursos compartidos como independientes. Mostrar total estimado o subtotal + DATO FALTANTE, no prometer ahorro. Antes de un archivo personal local, ofrecer que el dueño lo vea con Quick Look en Finder (barra espaciadora) si lo desea; no abrir nube, no visualizar contenido privado en el agente. Al finalizar selección, mostrar todos los bloques y pedir sí por cada bloque nombrado, uno a la vez; un sí a la canasta no vale para ejecutar. Revalidar cada elemento y medir df antes/después; si falla, detener. No borrar por arrastrar, elegir, añadir o quitar de la canasta. No aumentar alcance automáticamente.
+
+## Memoria local opcional
+Con permiso explícito para crear archivo, guardar fuera de raíces candidatas, p. ej. ~/.local/state/mac-space-guardian/decisions.json (directorio privado, permisos 0700; archivo 0600; no sobrescribir archivo ajeno ni seguir symlink). Registrar fecha, identificador local mínimo, identidad dev/inode cuando fiable, tamaño, veredicto, motivo de conservar, y decisión. No registrar contenidos, tokens, datos de clientes ni historiales; mantener local, no nube, no transmitir a modelos externos. En la siguiente revisión comparar misma unidad/alcance y reportar delta de tamaño; si cambió identidad/alcance, indicar no comparable. No volver a preguntar sobre conservar si se mantiene identidad y contexto; si crece, informar sin cambiar decisión automáticamente. Si cambia riesgo/uso materialmente, revisar. Nunca reutilizar autorización de borrado previa. Permitir al dueño ver o eliminar registro con decisión separada. Si no hay permiso, trabajar sin persistencia.
+
+## Referencias
+https://daisydiskapp.com/manual/4/en/Topics/HiddenSpace.html
+https://daisydiskapp.com/manual/4/en/Topics/APFS.html
+https://daisydiskapp.com/guide/4/en/UnderstandingSunburst
+https://web.daisydiskapp.com/guide/
+https://daisydiskapp.com/specs/

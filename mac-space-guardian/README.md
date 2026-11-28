@@ -1,4 +1,4 @@
-# Mac Space Guardian v1.2.0
+# Mac Space Guardian v1.3.0
 
 Skill para Claude Code y agentes compatibles que ayuda a liberar espacio en macOS sin borrar sin autorización específica por bloque. Objetivo: no guardar lo que el dueño no necesita. Inventario completo siempre, meta en GB opcional. Protege proyectos, datos, credenciales, sesiones y servicios.
 
@@ -15,7 +15,7 @@ O copiar esta carpeta completa a ~/.claude/skills/mac-space-guardian. Para otros
 - SKILL.md: contrato y procedimiento.
 - references/diagnostico.md: comandos y medición.
 - references/acciones.md: acciones delimitadas.
-- references/pruebas.md: 48 escenarios de regresión.
+- references/pruebas.md: 60 escenarios de regresión.
 - references/gepa.md: optimización opcional con GEPA, mediante simulación y evaluación independiente. No es dependencia de la skill.
 
 ## Evidencia y límites
@@ -31,3 +31,6 @@ Ver [eval/README.md](eval/README.md). Ejecutar `node eval/evaluator.mjs selftest
 
 ## Cambios v1.2
 Inventario como producto principal, meta opcional, cinco grupos y totales, pérdida/coste por fila, todas las raíces y nuevas categorías, detección de despachadores, flags dataless, segunda fuente de uso de apps, Apple opcionales desinstalables. Mantiene contrato de seguridad. Evaluador ampliado a 48 casos; 02/03 verifican cobertura, clasificación y totales sintéticos. El evaluador no comprueba por sí solo la calidad semántica del texto de pérdida/recuperación.
+
+## Cambios v1.3
+Veredicto de uso por bloque con señales fechadas, confianza y recomendación. Nuevas referencias [uso.md](references/uso.md) y [inventario.md](references/inventario.md): mapa conciliado, navegación por niveles, restos de apps, canasta sin borrado, nubes autorizadas, Quick Look opcional e historial local opt-in. Fechas indirectas no son prueba de apertura humana; clones APFS no siempre cuantificables. No Acceso Total al Disco. 60 escenarios sintéticos; limpieza y optimización GEPA real no validadas. V1.3 pendiente de prueba en Mac. No se construyó una app de escritorio.
